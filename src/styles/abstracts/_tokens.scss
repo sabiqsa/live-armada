@@ -1,0 +1,29 @@
+// Jembatan SCSS → token Tailwind (@theme di styles/index.css).
+// Pakai `token(brand-600)` alih-alih menulis hex, supaya warna tetap satu sumber.
+@use 'sass:map';
+
+@function token($name, $group: 'color') {
+  @return var(--#{$group}-#{$name});
+}
+
+// Breakpoint disamakan dengan default Tailwind
+$breakpoints: (
+  'sm': 40rem,
+  'md': 48rem,
+  'lg': 64rem,
+  'xl': 80rem,
+);
+
+@function breakpoint($name) {
+  @return map.get($breakpoints, $name);
+}
+
+$z-index: (
+  'header': 30,
+  'progress': 60,
+  'modal': 50,
+);
+
+@function z($layer) {
+  @return map.get($z-index, $layer);
+}

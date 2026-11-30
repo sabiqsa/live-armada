@@ -1,0 +1,78 @@
+// Overlay menutupi area grid; kartu menempel di tengah layar (sticky) walau grid lebih tinggi dari viewport.
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 2rem;
+  pointer-events: none;
+}
+
+.card {
+  position: sticky;
+  top: 45vh;
+  width: min(18rem, calc(100% - 2rem));
+  padding: 0.875rem 1rem;
+  background: token(card);
+  border: 1px solid token(line);
+  border-radius: token(card, 'radius');
+  box-shadow: 0 10px 30px rgb(6 54 124 / 0.18);
+  animation: pop-in 150ms ease-out;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: token(brand-900);
+}
+
+.percent {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: token(brand-600);
+}
+
+.track {
+  height: 0.5rem;
+  overflow: hidden;
+  background: token(brand-100);
+  border-radius: 999px;
+}
+
+.fill {
+  height: 100%;
+  background: token(brand-600);
+  border-radius: inherit;
+  transition: width 120ms linear;
+
+  // Saat data tiba: isi penuh dengan cepat
+  .card[data-done='true'] & {
+    transition-duration: 200ms;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

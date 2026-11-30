@@ -1,0 +1,4 @@
+// Di-inject otomatis ke setiap file .scss lewat vite.config.ts (additionalData).
+// Hanya boleh berisi fungsi, mixin, dan variabel: tidak ada output CSS di sini.
+@forward 'tokens';
+@forward 'mixins';

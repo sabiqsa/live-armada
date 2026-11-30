@@ -1,0 +1,64 @@
+// Card kendaraan: aksen garis kiri mengikuti warna rute (--route-color dari API).
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 1rem 1rem 1rem 1.25rem;
+  overflow: hidden;
+  text-align: left;
+  background: token(card);
+  border: 1px solid token(line);
+  border-radius: token(card, 'radius');
+  box-shadow: token(card, 'shadow');
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--route-color, #{token(brand-600)});
+  }
+
+  &[data-interactive] {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-within {
+      border-color: token(brand-600);
+      box-shadow: token(card-hover, 'shadow');
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Tombol di judul yang area kliknya diperluas ke seluruh card
+.stretched {
+  all: unset;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  // Fokus keyboard ditampilkan di seluruh card, bukan hanya di teks judul
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      border-radius: token(card, 'radius');
+      outline: 2px solid token(brand-600);
+      outline-offset: -2px;
+    }
+  }
+}

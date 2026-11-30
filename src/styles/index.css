@@ -1,0 +1,51 @@
+/*
+ * Entry Tailwind v4. Sengaja CSS murni (bukan .scss):
+ * Tailwind v4 tidak didesain untuk diproses lewat Sass.
+ *
+ * Satu sumber kebenaran untuk warna = blok @theme di bawah.
+ * Tailwind otomatis meng-expose tiap token sebagai CSS variable
+ * (mis. --color-brand-600), yang juga dipakai oleh file SCSS lewat fungsi token().
+ */
+@import 'tailwindcss';
+
+/* `static`: semua token selalu di-emit ke :root, walau tidak dipakai sebagai utility,
+   karena file SCSS membacanya langsung lewat var(). */
+@theme static {
+  /* Font */
+  --font-sans: 'PT Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand — diambil dari transjakarta.co.id/aset/kustom.css */
+  --color-brand-100: #cde6fd;
+  --color-brand-500: #1e4f9c;
+  --color-brand-600: #164ea1; /* primary */
+  --color-brand-700: #0846a1; /* hover primary */
+  --color-brand-800: #274797;
+  --color-brand-900: #06367c; /* header, heading */
+
+  /* Surface & border */
+  --color-surface: #f3f6fb;
+  --color-surface-alt: #ebf3f9;
+  --color-card: #ffffff;
+  --color-line: #e6eaf1;
+
+  /* Teks */
+  --color-ink: #0f1b33;
+  --color-ink-muted: #5b6478; /* kontras >= 4.5:1 di atas putih & surface */
+
+  /* Status kendaraan (selalu dipasangkan dengan ikon + teks) */
+  --color-status-transit: #164ea1;
+  --color-status-transit-bg: #e3eefc;
+  --color-status-stopped: #15803d;
+  --color-status-stopped-bg: #dcfce7;
+  --color-status-incoming: #b45309;
+  --color-status-incoming-bg: #fef3c7;
+
+  /* Feedback */
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fee2e2;
+
+  /* Radius & shadow — dibuat hemat, bukan rounded-2xl di mana-mana */
+  --radius-card: 0.5rem;
+  --shadow-card: 0 1px 2px rgb(15 27 51 / 0.06), 0 1px 3px rgb(15 27 51 / 0.04);
+  --shadow-card-hover: 0 4px 12px rgb(22 78 161 / 0.12);
+}
